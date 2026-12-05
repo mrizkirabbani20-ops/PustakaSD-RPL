@@ -78,8 +78,8 @@ flowchart LR
 
 1. **Clone repositori**
    ```bash
-   git clone https://github.com/mrizkirabbani20-ops/Sistem-Informasi-Pengelolaan-Nilai-Siswa.git
-   cd Sistem-Informasi-Pengelolaan-Nilai-Siswa
+   git clone https://github.com/mrizkirabbani20-ops/PustakaSD-RPL.git
+   cd PustakaSD-RPL
    ```
 
 2. **Pasang dependensi PHP & Node.js**
