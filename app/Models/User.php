@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -18,9 +19,11 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
+        'id_guru',
+        'username',
         'password',
+        'role',
+        'status_aktif',
     ];
 
     /**
@@ -41,8 +44,35 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
+            'status_aktif' => 'boolean',
             'password' => 'hashed',
         ];
+    }
+
+    public function guru(): BelongsTo
+    {
+        return $this->belongsTo(Guru::class, 'id_guru');
+    }
+
+    public function auditLogs(): HasMany
+    {
+        return $this->hasMany(AuditLog::class, 'id_user');
+    }
+
+    /**
+     * Accessor untuk kompatibilitas pemanggilan $user->name di Blade.
+     */
+    public function getNameAttribute(): string
+    {
+        if ($this->guru) {
+            return $this->guru->nama;
+        }
+
+        return match ($this->role) {
+            'admin' => 'Admin',
+            'kepsek' => 'Kepala Sekolah',
+            'guru' => 'Guru',
+            default => ucfirst((string) $this->role),
+        };
     }
 }
